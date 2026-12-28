@@ -1,0 +1,12 @@
+/* Design tokens. Names and values mirror the variables in the Figma design system. */
+:root{
+--bg-canvas:#F0F0F0;--bg-surface:#FFF;--bg-subtle:#F9F9F9;--bg-panel:#F7F7F7;--bg-node:#FBFDFF;--bg-hover:#ECEEF0;--bg-selected:#F3F9FD;
+--bg-brand:#4665A5;--bg-brand-strong:#30468B;--bg-brand-disabled:#B4C2DC;--bg-inverse:#1F3144;--bg-nav:#1D2849;--bg-nav-strong:#141C33;--bg-control-off:#AEB6BD;--bg-fab:#777;
+--text-primary:#1F3144;--text-secondary:#66717D;--text-disabled:#8C96A0;--text-brand:#4665A5;--text-inverse:#FFF;--text-error:#C4473E;--text-success:#2F8A56;
+--border-subtle:#E4E7EA;--border-default:#CFD5DB;--border-strong:#92A0AE;--border-brand:#4665A5;--border-focus:#5183EF;
+--icon-default:#475867;--icon-muted:#AEB6BD;--icon-success:#57B37D;
+--status-info:#80ADF2;--status-notice:#5183EF;--status-success:#85C699;--status-published:#57B37D;--status-warning:#ECBF77;--status-danger:#DD6D65;--status-neutral:#CCC;--status-highlight:#F5EC7A;
+--radius-sm:2px;--radius-md:4px;--radius-lg:8px;--radius-xl:12px;--radius-node:20px;--radius-full:999px;
+--shadow-card:0 1px 3px rgba(31,49,69,.12);--shadow-node:0 1px 3px rgba(31,49,69,.28);--shadow-menu:0 4px 14px rgba(31,49,69,.16);--shadow-drawer:0 0 16px rgba(31,49,69,.28);--shadow-widget:0 8px 28px rgba(31,49,69,.18);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",Inter,"Segoe UI",Roboto,sans-serif;
+}
