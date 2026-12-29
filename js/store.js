@@ -2,6 +2,8 @@
 const KEY='freshbots-prototype-v1';let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.bots))S=seed();
+/* Bots saved before the rename. */
+S.bots.forEach(b=>{if(b.platform=='Twitter')b.platform='X'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const ui={route:[],drawer:null,side:null,menu:null,api:null,form:null,q:'',iq:'',chat:null,tpl:null,arch:false,help:false};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
