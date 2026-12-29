@@ -37,7 +37,7 @@ Your work is saved in your browser. To start again, go to Admin and choose Reset
 | Path | Purpose |
 | --- | --- |
 | `assets/freshbots-icon.svg` | Freshbots app icon, used in the left navigation and browser tab |
-| `assets/integrations/` | Integration and channel icons on the Admin page |
+| `assets/integrations/` | Integration and channel icons on the Admin and Create New Bot pages |
 | `css/tokens.css` | Colour, radius and shadow tokens, matching the Figma design system |
 | `css/app.css` | Layout and components |
 | `js/data.js` | Sample bots, templates and APIs |
