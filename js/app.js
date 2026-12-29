@@ -2,7 +2,7 @@
 const VIEWS={bots:vBots,new:vNew,create:vCreate,bot:vBuilder,map:vMap,versions:vVersions,api:vApi,admin:vAdmin},root=document.getElementById('app');let lastKey='';
 function render(){const r=ui.route[0];if(['bot','map','versions','api'].includes(r)&&!bot()||r=='api'&&ui.route[2]&&!bot().apis.some(a=>a.id==ui.route[2])){location.hash='#/bots';return}if(r=='create'&&!ui.form){location.hash='#/new';return}
 const el=document.activeElement,id=el&&el.id,ss=el&&'selectionStart'in el?[el.selectionStart,el.selectionEnd]:null,sc={};document.querySelectorAll('[data-s]').forEach(n=>sc[n.dataset.s]=n.scrollTop);const lab=el&&el.dataset&&el.dataset.a;
-const key=[!!ui.drawer,!!ui.side,!!ui.chat,!!ui.api].join();document.body.classList.toggle('still',key==lastKey);lastKey=key;
+const key=[!!ui.drawer,!!ui.side,!!ui.chat,!!ui.api,ui.tpl!=null].join();document.body.classList.toggle('still',key==lastKey);lastKey=key;
 root.innerHTML=(VIEWS[r]||vBots)();document.querySelectorAll('[data-s]').forEach(n=>{if(sc[n.dataset.s])n.scrollTop=sc[n.dataset.s]});
 const t=id&&document.getElementById(id);if(t){t.focus({preventScroll:true});if(ss)try{t.setSelectionRange(...ss)}catch(e){}}else if(lab){const n=[...document.querySelectorAll('[data-a]')].find(n=>n.dataset.a==lab);if(n)n.focus({preventScroll:true})}const cl=document.getElementById('cl');if(cl)cl.scrollTop=1e6}
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');if(!VIEWS[h[0]]){location.hash='#/bots';return}const same=ui.route[0]==h[0]&&ui.route[1]==h[1];ui.route=h;ui.menu=ui.side=null;ui.drawer=null;ui.api=null;ui.q='';ui.help=false;if(!same){Chat.stop();ui.arch=false}render()}
@@ -14,7 +14,7 @@ const D=()=>ui.drawer.draft;
 const ACT={
 go,na:t=>toast(t+' is not part of this prototype.'),menu:k=>{ui.menu=ui._m==k?null:k},set:(p,v)=>path(p,v),flip:p=>path(p,!path(p)),help:()=>{ui.help=!ui.help},
 reset(){if(confirm('Replace everything you built with the sample data?')){S=seed();save();toast('Prototype reset.')}},
-tpl:i=>{ui.tpl=+i},useTpl(){const t=TEMPLATES[ui.tpl];ui.form={tpl:ui.tpl,name:ui.tpl?t[0]+' Bot':'',desc:'',platform:'Website'};go('create')},
+tpl:i=>{ui.tpl=+i;ui.tq=ui.tp=''},tplClose:()=>{ui.tpl=null},tplPick:i=>{ui.tp=TEMPLATES[ui.tpl][4][i]},useTpl(){const t=TEMPLATES[ui.tpl];ui.form={tpl:ui.tpl,name:ui.tpl?t[0]+' Bot':'',desc:'',platform:'Website'};go('create')},
 createBot(){const f=ui.form,n=f.name.trim(),t=TEMPLATES[f.tpl],b={id:uid('b'),name:n,title:n,platform:f.platform,color:S.bots.length,desc:f.desc,modified:today(),published:null,flows:starter(n,t[3],t[4]),apis:mkApis()};S.bots.unshift(b);save();ui.tpl=null;go('bot/'+b.id)},
 dupBot(id){const b=structuredClone(S.bots.find(b=>b.id==id));b.id=uid('b');b.name+=' copy';b.title+=' copy';b.published=null;S.bots.unshift(b);save();toast('Bot duplicated.')},
 delBot(id){const b=S.bots.find(b=>b.id==id);if(confirm(`Delete “${b.name}”?`)){S.bots=S.bots.filter(x=>x!=b);save()}},
@@ -58,5 +58,5 @@ document.addEventListener('compositionend',e=>{const b=e.target.dataset.b;if(b){
 document.addEventListener('change',e=>{const d=e.target.dataset;if(e.target.tagName=='SELECT'&&d.b)path(d.b,e.target.value);else if(d.c)path(d.c,e.target.checked);else if(d.r)path(d.r,e.target.value);else if(d.flow){if(!e.target.value.trim())flow().name='Untitled flow';touch()}else return;render()});
 document.addEventListener('focusout',e=>{if(ui.drawer&&e.target.id==P+'text')ui.drawer.caret=e.target.selectionStart});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.form=='chat'){const c=ui.chat,s=step(c.wait).s,v=c.val.trim(),k=KINDS[s.field.kind];if(!k[1].test(v))c.err=k[2];else Chat.answer(v)}else{const w=ui.api,v=w.np.trim();if(v&&!w.d.params.includes(v))w.d.params.push(v);w.np=''}render()});
-document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(ui.menu||ui.help){ui.menu=null;ui.help=false}else if(ui.side)ui.side=null;else if(ui.drawer)ACT.close();else if(ui.api)ui.api=null;else if(ui.chat)Chat.stop();else return;render()});
+document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(ui.menu||ui.help){ui.menu=null;ui.help=false}else if(ui.side)ui.side=null;else if(ui.drawer)ACT.close();else if(ui.api)ui.api=null;else if(ui.chat)Chat.stop();else if(ui.tpl!=null)ui.tpl=null;else return;render()});
 window.addEventListener('hashchange',route);route();
